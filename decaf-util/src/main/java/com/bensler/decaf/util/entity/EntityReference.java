@@ -1,7 +1,8 @@
 package com.bensler.decaf.util.entity;
 
+import static java.util.Objects.requireNonNull;
+
 import java.util.Collection;
-import java.util.Objects;
 import java.util.Optional;
 
 public class EntityReference<E extends Entity<E>> extends AbstractEntity<E> {
@@ -18,7 +19,7 @@ public class EntityReference<E extends Entity<E>> extends AbstractEntity<E> {
   }
 
   public EntityReference(E entity) {
-    super(entity.getEntityClass(), Objects.requireNonNull(entity.getId()));
+    super(entity.getEntityClass(), requireNonNull(entity.getId()));
   }
 
   public EntityReference(Class<E> entityClass, Integer id) {
