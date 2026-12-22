@@ -9,18 +9,18 @@ import org.junit.jupiter.api.Test;
 
 class EntityTest {
 
-  static class SomethingA extends AbstractEntity<SomethingA> {
+  static class SomethingA extends Entity {
 
     SomethingA(Integer id) {
-      super(SomethingA.class, id);
+      super(id);
     }
 
   }
 
-  static class SomethingB extends AbstractEntity<SomethingB> {
+  static class SomethingB extends Entity {
 
     SomethingB(Integer id) {
-      super(SomethingB.class, id);
+      super(id);
     }
 
   }
@@ -46,13 +46,11 @@ class EntityTest {
     final EntityReference<SomethingA> refA1 = new EntityReference<>(somethingA1);
     final SomethingA somethingA2 = new SomethingA(2);
     final SomethingB somethingB1 = new SomethingB(1);
-    final EntityReference<SomethingB> refB1 = new EntityReference<>(SomethingB.class, somethingB1.getId());
 
-    assertTrue(Objects.equals(somethingA1, refA1));
+    assertFalse(Objects.equals(somethingA1, refA1));
     assertFalse(Objects.equals(somethingA2, refA1));
 
-    assertTrue(Objects.equals(somethingB1, refB1));
-    assertFalse(Objects.equals(refA1, refB1));
+    assertTrue(Objects.equals(new EntityReference<>(somethingB1), new EntityReference<>(SomethingB.class, somethingB1.getId())));
   }
 
 }
