@@ -34,6 +34,10 @@ public class EntityTreeModel<H extends Hierarchical<H>> implements TreeModel {
     return invisibleRoot_;
   }
 
+  public boolean isEmpty() {
+    return data_.isEmpty();
+  }
+
   @Override
   public Object getChild(Object parent, int index) {
     return data_.getChildren(data_.resolve(parent)).get(index);

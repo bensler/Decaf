@@ -226,9 +226,11 @@ TreeSelectionListener, FocusListener {
 
   public void addData(H entity, boolean select) {
     final List<H> oldSelection = (select ? null : getSelection());
+    final boolean wasEmtpy = model_.isEmpty();
 
     model_.addNode(entity);
-    if (select) {
+    //            vvvvvvvv-- node added to empty tree does not appear otherwise
+    if (select || wasEmtpy) {
       select(entity);
     } else {
       select(oldSelection);
