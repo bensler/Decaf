@@ -10,7 +10,7 @@ public class EntityReference<E extends Entity> extends Entity {
   public static <ENTITY extends Entity, CIN extends Collection<ENTITY>, COUT extends Collection<EntityReference<ENTITY>>> COUT createCollection(
     CIN entities, COUT collector
   ) {
-    entities.stream().forEach(entity -> collector.add(new EntityReference<>(entity)));
+    entities.stream().map(EntityReference::new).forEach(collector::add);
     return collector;
   }
 

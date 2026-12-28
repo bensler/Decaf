@@ -39,7 +39,7 @@ public class FilteredAction<E> {
   @FunctionalInterface
   public interface ActionOne<E> {
 
-    public void doAction(E entities);
+    public void doAction(E entity);
 
   }
 

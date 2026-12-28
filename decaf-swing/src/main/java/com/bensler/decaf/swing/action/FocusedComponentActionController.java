@@ -100,16 +100,19 @@ public class FocusedComponentActionController {
     return actions_.createMenuItem(new MenuItemCollector(actionComponents_::put), () -> getCurrentSelection(), computeStates()).populateMenubar();
   }
 
-  static class Selection {
+  public static class Selection {
 
     final Class<?> entityClass_;
     final List<?> entities_;
 
-    private Selection(Class<?> entityClass, List<?> entities) {
+    public Selection(Class<?> entityClass, List<?> entities) {
       entityClass_ = entityClass;
       entities_ = entities;
     }
 
+    public <E> List<E> getEntities(Class<E> entityClass) {
+      return entities_.stream().filter(entityClass::isInstance).map(entityClass::cast).toList();
+    }
   }
 
   public <E extends EntityComponent<?>> void attachTo(E target, Consumer<E> initializer, Consumer<MouseEvent> onCtxMenuOpen) {

@@ -20,13 +20,12 @@ import com.bensler.decaf.util.Pair;
  *   <li>and the action itself performing an operation on the given entities.</li>
  * </ul>
  */
-public class UiAction implements Action {
+public class UiAction extends AbstractAction {
 
-  private final ActionAppearance appearance_;
   private final FilteredAction<?> filteredAction_;
 
   public UiAction(ActionAppearance appearance, FilteredAction<?> filteredAction) {
-    appearance_ = requireNonNull(appearance);
+    super(requireNonNull(appearance));
     filteredAction_ = filteredAction;
   }
 

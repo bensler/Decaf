@@ -8,7 +8,7 @@ import java.util.List;
  * about children. This is possible only in the context of a Hierarchy. So one Hierarchical might be a member of
  * different hierarchies possibly performing some filtering.
  */
-public interface Hierarchical <P> {
+public interface Hierarchical<P> {
 
     P getParent();
 

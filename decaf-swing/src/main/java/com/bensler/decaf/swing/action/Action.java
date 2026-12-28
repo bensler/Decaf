@@ -16,4 +16,8 @@ public interface Action {
 
   Optional<UiAction> isEntityAction();
 
+  ActionAppearance getAppearance();
+
+  boolean hasAppearance();
+
 }

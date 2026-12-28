@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-class ActionStateMap {
+public class ActionStateMap {
 
   private final Set<Action> enabledActions_;
   private UiAction primaryAction_;
@@ -16,7 +16,7 @@ class ActionStateMap {
     enabledActions_ = new HashSet<>();
   }
 
-  void put(Action action, boolean enabled) {
+  public void put(Action action, boolean enabled) {
     final Optional<UiAction> entityAction = action.isEntityAction();
 
     if (enabled) {

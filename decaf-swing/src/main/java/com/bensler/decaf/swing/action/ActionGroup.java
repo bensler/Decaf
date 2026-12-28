@@ -14,9 +14,8 @@ import javax.swing.JPopupMenu;
 import com.bensler.decaf.swing.action.FocusedComponentActionController.Selection;
 import com.bensler.decaf.util.Pair;
 
-public class ActionGroup implements Action {
+public class ActionGroup extends AbstractAction {
 
-  private final ActionAppearance appearance_;
   private final List<Action> actions_;
 
   public ActionGroup(Action... actions) {
@@ -24,7 +23,7 @@ public class ActionGroup implements Action {
   }
 
   public ActionGroup(ActionAppearance appearance, Action... actions) {
-    appearance_ = appearance;
+    super(appearance);
     actions_= Arrays.asList(actions);
   }
 
@@ -34,7 +33,7 @@ public class ActionGroup implements Action {
 
   @Override
   public void createToolbarComponent(FocusedComponentActionController ctrl, ToolbarComponentCollector collector) {
-    if (appearance_ != null) {
+    if (hasAppearance()) {
       final JButton button = appearance_.createToolbarButton();
 
       button.addActionListener(_ -> createToolbarPopupmenu(button, ctrl));
@@ -74,16 +73,19 @@ public class ActionGroup implements Action {
   public MenuItemCollector createMenuItem(MenuItemCollector collector, Supplier<List<?>> selectionSupplier, ActionStateMap states) {
     if (appearance_ != null) {
       final JMenu menu = appearance_.createMenu();
-      final MenuItemCollector lCollector = new MenuItemCollector(collector.componentCollector_);
 
-      actions_.forEach(action -> action.createMenuItem(lCollector, selectionSupplier, states));
-      lCollector.populateMenu(menu);
+      addChildActions(actions_, new MenuItemCollector(collector.componentCollector_), selectionSupplier, states).populateMenu(menu);
       collector.add(this, Optional.of(menu));
     } else {
       collector.add(Optional.empty());
-      actions_.forEach(action -> action.createMenuItem(collector, selectionSupplier, states));
+      addChildActions(actions_, collector, selectionSupplier, states);
       collector.add(Optional.empty());
     }
+    return collector;
+  }
+
+  protected MenuItemCollector addChildActions(List<? extends Action> actions, MenuItemCollector collector, Supplier<List<?>> selectionSupplier, ActionStateMap states) {
+    actions.forEach(action -> action.createMenuItem(collector, selectionSupplier, states));
     return collector;
   }
 

@@ -11,7 +11,7 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
-class MenuItemCollector {
+public class MenuItemCollector {
 
   private final LinkedList<Optional<JMenuItem>> items_;
           final BiConsumer<JComponent, Action> componentCollector_;
